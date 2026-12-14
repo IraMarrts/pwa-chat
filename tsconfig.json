@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@/*": ["./apps/shell/src/*"],
+      "@contracts/realtime": ["./packages/realtime-contract/index.ts"],
+      "@contracts/profile": ["./packages/profile-contract/index.ts"]
+    }
+  },
+  "include": [
+    "apps/shell/src",
+    "apps/shell/vite.config.ts",
+    "server",
+    "tests",
+    "vitest.config.ts"
+  ]
+}

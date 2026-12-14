@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_DB: messenger
+      POSTGRES_USER: messenger
+      POSTGRES_PASSWORD: ${CHAT_DB_PASSWORD:-local-messenger}
+    volumes:
+      - chat-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U messenger -d messenger']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: backend
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3001
+      DATABASE_URL: postgresql://messenger@postgres:5432/messenger
+      PGPASSWORD: ${CHAT_DB_PASSWORD:-local-messenger}
+      COOKIE_SECURE: ${CHAT_COOKIE_SECURE:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1))",
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  profile:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: profile
+    healthcheck:
+      test:
+        ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1/remoteEntry.js']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  shell:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: shell
+    ports:
+      - '127.0.0.1:${CHAT_PORT:-8080}:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+      profile:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'wget -qO /dev/null http://127.0.0.1/ && wget -qO /dev/null http://127.0.0.1/api/health',
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+volumes:
+  chat-data:

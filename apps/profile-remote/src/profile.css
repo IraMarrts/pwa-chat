@@ -1,0 +1,59 @@
+.remote-profile {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(25px, 5vw, 80px);
+}
+.remote-profile > a,
+.remote-profile .logout {
+  color: #5942be;
+}
+.remote-profile h1 {
+  margin: 25px 0;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+.remote-profile .profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 36%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 26px;
+  background: #e1d6fa;
+  color: #685097;
+  font-weight: 700;
+}
+.remote-profile p {
+  margin: 10px 0 25px;
+}
+.remote-profile fieldset,
+.remote-profile label {
+  display: grid;
+  gap: 10px;
+}
+.remote-profile fieldset {
+  padding: 0;
+  border: 0;
+  max-width: 340px;
+}
+.remote-profile input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #aaa5c0;
+  border-radius: 9px;
+}
+.remote-profile button {
+  background: #6453db;
+  color: white;
+  padding: 10px;
+  border: 0;
+  border-radius: 9px;
+}
+.remote-profile button:disabled {
+  opacity: 0.55;
+}
+.remote-profile .logout {
+  background: transparent;
+  margin-top: 8px;
+}
