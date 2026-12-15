@@ -1,4 +1,5 @@
 import type { Account } from '@/shared/model/session'
+
 export { accountSchema, type Account } from '@/shared/model/session'
 
 export interface User {

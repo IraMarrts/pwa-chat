@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
+
 export function useTyping(
   connected: boolean,
   onTyping: (active: boolean) => void,

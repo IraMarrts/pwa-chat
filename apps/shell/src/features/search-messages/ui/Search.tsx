@@ -1,5 +1,6 @@
 import { chatSearchLimit } from '@contracts/realtime'
 import { Icon } from '@/shared/ui/Icon'
+
 /** Передаёт текущую строку поиска в onChange при каждом изменении поля. */
 export function Search({
   value,

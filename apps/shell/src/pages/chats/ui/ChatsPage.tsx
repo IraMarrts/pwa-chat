@@ -4,6 +4,7 @@ import type { Realtime } from '@/entities/message'
 import { useChats } from '@/entities/chat'
 import { ChatList } from '@/widgets/chat-list'
 import { ChatWindow } from '@/widgets/chat-window'
+
 const narrow = globalThis.matchMedia?.('(max-width: 700px)')
 function subscribeLayout(notify: () => void) {
   narrow?.addEventListener('change', notify)

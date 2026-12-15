@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as ReactDOM from 'react-dom'
 import { createInstance } from '@module-federation/runtime'
 import type { ProfilePageProps } from '@contracts/profile'
+
 const shared = (version: string, lib: () => object) => ({
   version,
   lib,

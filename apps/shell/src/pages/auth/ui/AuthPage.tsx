@@ -3,6 +3,7 @@ import { authenticate } from '@/pages/auth/api/authenticate'
 import { errorText } from '@/shared/lib/errorText'
 import type { Account } from '@/entities/user'
 import { Icon } from '@/shared/ui/Icon'
+
 /** Отправляет форму входа или регистрации и передаёт полученный аккаунт в onAuth. */
 export function AuthPage({
   onAuth,

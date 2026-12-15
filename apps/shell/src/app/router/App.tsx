@@ -8,6 +8,7 @@ import { ChatsPage } from '@/pages/chats'
 import { ProfilePage } from '@/pages/profile'
 import { AuthPage } from '@/pages/auth'
 import { Sidebar } from '@/widgets/sidebar'
+
 /** Подписывает маршрутизатор на изменения фрагмента URL и возвращает функцию отписки. */
 function subscribe(listener: () => void) {
   window.addEventListener('hashchange', listener)

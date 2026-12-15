@@ -1,4 +1,5 @@
 import { events, type ServerEvent } from '@contracts/realtime'
+
 export type { Command, ServerEvent } from '@contracts/realtime'
 
 /** Неизвестный тип, бинарный кадр и повреждённый JSON не меняют состояние сессии. */

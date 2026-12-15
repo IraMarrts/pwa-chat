@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { commandText, messageSchema } from '@contracts/realtime'
+
 export interface Message {
   id: string
   text: string

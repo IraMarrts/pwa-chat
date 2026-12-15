@@ -1,5 +1,6 @@
 import { openDatabase } from './db'
 import { createService } from './service'
+
 const db = await openDatabase()
 const server = createService(db.pool)
 server.listen(

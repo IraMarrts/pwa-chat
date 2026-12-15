@@ -10,6 +10,7 @@ import { Avatar, toUser } from '@/entities/user'
 import { Search } from '@/features/search-messages'
 import { errorText } from '@/shared/lib/errorText'
 import { clockTime } from '@/shared/lib/time'
+
 /** Показывает чаты или результаты серверного поиска. При создании чата по логину обновляет список и открывает диалог. */
 export function ChatList({
   self,

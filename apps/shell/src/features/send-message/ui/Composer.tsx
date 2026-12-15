@@ -3,6 +3,7 @@ import { useTyping } from '@/features/send-message/model/useTyping'
 import { useDraft } from '@/features/send-message/model/drafts'
 import { errorText } from '@/shared/lib/errorText'
 import { Icon } from '@/shared/ui/Icon'
+
 /** Передаёт текст в onSend и блокирует повторную отправку до завершения запроса. При ошибке сохраняет черновик. */
 export function Composer({
   chatId,

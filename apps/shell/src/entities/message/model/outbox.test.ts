@@ -12,6 +12,7 @@ import {
   localOutbox,
   snapshot,
 } from '@/shared/lib/offline/storage'
+
 const alice = {
   id: crypto.randomUUID(),
   username: 'alice',

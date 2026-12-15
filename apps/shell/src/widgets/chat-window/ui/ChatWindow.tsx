@@ -13,6 +13,7 @@ import { HistorySearch } from '@/features/search-messages'
 import { Composer } from '@/features/send-message'
 import { Icon } from '@/shared/ui/Icon'
 import { useOnline } from '@/shared/lib/useOnline'
+
 /** Загружает историю выбранного чата, группирует сообщения по дням и прокручивает ленту к последнему сообщению. */
 export function ChatWindow({
   chat,

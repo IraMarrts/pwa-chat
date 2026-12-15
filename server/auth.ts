@@ -1,6 +1,7 @@
 import { randomBytes, createHash, scrypt, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import type { Pool, PoolClient } from 'pg'
+
 const derive = promisify(scrypt)
 /**
  * Хеширует пароль с новой случайной солью.

@@ -1,5 +1,6 @@
 import { Avatar, type User } from '@/entities/user'
 import { Icon } from '@/shared/ui/Icon'
+
 /** Показывает навигацию по чатам и профилю с выделением активного раздела. */
 export function Sidebar({ profile, user }: { profile: boolean; user: User }) {
   return (
